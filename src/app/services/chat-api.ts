@@ -22,7 +22,7 @@ export type ChatResult =
  * What went wrong, in terms the chat window can explain to the person:
  * - offline:     the browser has no internet connection
  * - unreachable: the request never got a response (network problem, or the server is down)
- * - busy:        too many requests (rate limit)
+ * - busy:        the answer service is rate limited or overloaded right now (try again shortly)
  * - timeout:     the request took too long
  * - rejected:    the server refused the question itself (empty, too long, malformed)
  * - not_set_up:  the chat service is missing or misconfigured on this site (retrying will not help)
@@ -86,6 +86,8 @@ export function chatFailure(error: unknown): ChatFailure {
     case 'not_configured':
     case 'method_not_allowed':
       return 'not_set_up';
+    case 'busy':
+      return 'busy';
     case 'upstream_error':
       return 'unavailable';
   }
@@ -93,6 +95,7 @@ export function chatFailure(error: unknown): ChatFailure {
   // No code from our function: judge by status (e.g. a hosting-level error page).
   switch (error.status) {
     case 429:
+    case 503:
       return 'busy';
     case 504:
     case 408:

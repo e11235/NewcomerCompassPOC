@@ -3,6 +3,7 @@
   "framework": "angular",
   "devCommand": "node -e \"require('http').createServer((q,r)=>{r.statusCode=404;r.end('vercel dev serves /api only; open the app via ng serve')}).listen(process.env.PORT)\"",
   "outputDirectory": "dist/newcomer-compass/browser",
+  "functions": { "api/*.ts": { "maxDuration": 60 } },
   "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }],
   "headers": [
     {

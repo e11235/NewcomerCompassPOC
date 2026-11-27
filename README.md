@@ -63,7 +63,8 @@ How it fits together:
    - `{ "answer": null, "sources": [{ "title", "url" }] }` when the pages do not answer the question,
      the reply was malformed, or no citation survived
    - `{ "error": { "code", "message" } }` with 400 (empty/too long/bad JSON), 405, 413, 500 (not
-     configured) or 502 (any LLM failure; generic message)
+     configured), 503 `busy` (every attempt was rate limited or too slow; the UI says "Busy right
+     now, please try again in a moment") or 502 (any other LLM failure; generic message)
 
    Questions and answers are never logged.
 4. **UI** (`src/app/pages/compass/roadmap/roadmap-chat.ts`): renders answers as plain text
@@ -79,6 +80,21 @@ supports `response_format: json_schema`; currently Google Gemini):
 | `LLM_BASE_URL` | `https://generativelanguage.googleapis.com/v1beta/openai`   |
 | `LLM_API_KEY`  | The provider's secret key                                   |
 | `LLM_MODEL`    | e.g. `gemini-flash-lite-latest`                             |
+
+Optional:
+
+| Variable | Purpose |
+| -------- | ------- |
+| `LLM2_BASE_URL`, `LLM2_API_KEY`, `LLM2_MODEL` | Fallback provider (e.g. Groq `openai/gpt-oss-120b`), tried only after the primary fails. All three or none. |
+| `LLM_REASONING_EFFORT`, `LLM2_REASONING_EFFORT` | Sent as `reasoning_effort` only when set (e.g. `low` for Groq gpt-oss). Leave unset for Gemini Flash-Lite. |
+
+Reliability (`api/_lib/llm.ts`, used by `/api/chat` and `/api/guide-help`): each provider call has
+its own timeout (15s for chat, 12s for guide-help) and the whole request has a deadline (40s / 30s).
+429, 5xx, network errors and empty or malformed replies are retried with backoff and jitter (~1s,
+then ~2s; up to 2 retries on the primary, 1 on the fallback), honouring `Retry-After` (or Gemini's
+`retryDelay`) up to 3s. A longer wait, a timeout or any other 4xx moves straight to the fallback.
+Each attempt is logged (provider, model, outcome, timing; never the question, answer or key), so
+the Vercel function logs show which provider answered and why the others failed.
 
 ### Run locally
 
