@@ -4,7 +4,7 @@
  */
 import { CONTENT, GLOSSARY } from '../content/content-data';
 import type { ContentModel, LanguageCode, Localized } from '../content/types';
-import { LOGO_MARK_SVG } from '../shared/logo';
+import { LOGO_MARK_HTML } from '../shared/logo';
 import { orgLinks, organizationsOnRoadmap, sourceUrl, stepLinks, type ChannelLink } from './links';
 import { prerequisitesOf, statusForState, type Journey, type JourneyStep, type Roadmap, type RoadmapStatus } from './rules';
 
@@ -87,7 +87,7 @@ ${labels.wherePlaces.items.map((p) => `<li><strong>${esc(p.steps)}</strong>: ${e
 <p class="note">${esc(labels.wherePlaces.note)}</p>
 `
     : '';
-  return `<div class="doc-brand">${LOGO_MARK_SVG}<span>${esc(labels.title)}</span></div>
+  return `<div class="doc-brand">${LOGO_MARK_HTML}<span>${esc(labels.title)}</span></div>
 <h1>${esc(labels.title)}</h1>
 <p>${esc(labels.situation)}: <strong>${esc(situationLabel)}</strong><br>${esc(labels.created)}</p>
 <p>${esc(labels.intro)}</p>
@@ -113,7 +113,7 @@ export function roadmapFileHtml(body: string, lang: LanguageCode, title: string)
 h1{font-size:1.8rem;margin-bottom:.25rem}h2{margin-top:2rem;border-bottom:2px solid #26374a}h3{margin:.25rem 0}.status{font-weight:700;text-transform:uppercase;font-size:.8rem;letter-spacing:.04em}
 ol.steps{list-style:none;padding:0}.step{border:1px solid #bbb;border-radius:.75rem;padding:.75rem 1rem;margin:.75rem 0}.nested{list-style:none;padding:0}.box{font-size:1.2rem}
 a{color:#1a4d8f;word-break:break-all}.note{font-size:.9rem;border-top:1px solid #bbb;padding-top:.75rem;margin-top:2rem}
-.doc-brand{display:flex;align-items:center;gap:.5rem;font-weight:700;color:#062748}.doc-brand svg{width:2.5rem;height:2.5rem}</style></head>
+.doc-brand{display:flex;align-items:center;gap:.5rem;font-weight:700;color:#062748}.doc-brand img{width:2.5rem;height:2.5rem}</style></head>
 <body>
 ${body}
 </body>

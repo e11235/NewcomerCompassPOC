@@ -1,58 +1,44 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 /**
- * The Newcomer Compass mark: four people around a centre, redrawn as a vector
- * from ref/logo.png (same shapes and colours) so it stays sharp at any size.
+ * The Newcomer Compass mark: a maple leaf with a map pin and winding path inside
+ * a compass ring. Served from public/logo.png (512px, transparent background).
  */
-const BODY =
-  'M-23,-27.5 C-15,-28.6 -9.5,-29.4 -6.2,-31.6 A11 11 0 0 0 6.2,-31.6 C9.5,-29.4 15,-28.6 23,-27.5 C12,-22.5 3.5,-17 0,-11 C-3.5,-17 -12,-22.5 -23,-27.5 Z';
-const FIGURES = [
-  { color: '#f36e1c', rotate: 0 },
-  { color: '#0d706a', rotate: 90 },
-  { color: '#1969a3', rotate: 180 },
-  { color: '#062748', rotate: 270 },
-];
+const LOGO_SRC = 'logo.png';
 
-/** The mark as a standalone SVG string (for the downloaded roadmap and the favicon). */
-export const LOGO_MARK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100" aria-hidden="true">${FIGURES.map(
-  (f) =>
-    `<g fill="${f.color}" transform="rotate(${f.rotate})"><circle cy="-40" r="8.6"/><path d="${BODY}" stroke="${f.color}" stroke-width="1.6" stroke-linejoin="round"/></g>`,
-).join('')}<circle r="9.2" fill="#062748"/></svg>`;
+/**
+ * A small copy of the mark, inlined as a data URI so the downloaded roadmap
+ * (a standalone HTML file) shows it without needing the site.
+ */
+const LOGO_DATA_URI = 'data:image/png;base64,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';
+
+/** The mark as a standalone HTML snippet (for the downloaded roadmap). */
+export const LOGO_MARK_HTML = `<img src="${LOGO_DATA_URI}" alt="" aria-hidden="true">`;
 
 @Component({
   selector: 'app-logo-mark',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'inline-block shrink-0' },
   template: `
-    <svg
-      viewBox="-50 -50 100 100"
+    <img
+      [src]="src"
       width="96"
       height="96"
-      class="size-full overflow-visible"
-      [attr.role]="label() ? 'img' : null"
-      [attr.aria-label]="label() || null"
+      class="size-full object-contain"
+      draggable="false"
+      [attr.alt]="label()"
       [attr.aria-hidden]="label() ? null : 'true'"
-      focusable="false"
-    >
-      @for (f of figures; track f.rotate) {
-        <g [attr.fill]="f.color" [attr.transform]="'rotate(' + f.rotate + ')'">
-          <circle cy="-40" r="8.6" />
-          <path [attr.d]="body" [attr.stroke]="f.color" stroke-width="1.6" stroke-linejoin="round" />
-        </g>
-      }
-      <circle r="9.2" fill="#062748" />
-    </svg>
+    />
   `,
 })
 export class LogoMark {
   /** Accessible name. Leave empty when the mark sits next to visible "Newcomer Compass" text. */
   readonly label = input('');
-  protected readonly figures = FIGURES;
-  protected readonly body = BODY;
+  protected readonly src = LOGO_SRC;
 }
 
 /**
- * The full logo: the mark above "Newcomer Compass", as in ref/logo.png.
+ * The full logo: the mark above "Newcomer Compass".
  * The brand name stays in English in every language, as in the prototype.
  */
 @Component({
