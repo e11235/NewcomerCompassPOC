@@ -14,7 +14,9 @@ export interface ExtraStrings {
   homeLink: string;
   guideName: string;
   roadmapChatOpen: string;
+  roadmapChatTitle: string;
   roadmapChatGreeting: string;
+  roadmapChatExample: string;
   roadmapChatPlaceholder: string;
   roadmapChatNotice: string;
   roadmapChatThinking: string;
@@ -46,9 +48,11 @@ export const EXTRA_STRINGS: Record<LanguageCode, ExtraStrings> = {
     homeLink: 'Newcomer Compass: choose your language',
     guideName: 'Newcomer Compass guide',
     roadmapChatOpen: "Ask about temporary foreign workers' rights",
-    roadmapChatGreeting: "Ask a question about Canada's Temporary Foreign Worker Program, such as your rights at work or how to report abuse.",
+    roadmapChatTitle: 'Ask the AI assistant',
+    roadmapChatGreeting: 'Ask me a question.',
+    roadmapChatExample: 'For example, “I’m new to Canada and having problems with my employer. Where can I get help?”',
     roadmapChatPlaceholder: 'Type your question',
-    roadmapChatNotice: "I answer only from three official Government of Canada pages and show the exact words I used. Do not share personal information.",
+    roadmapChatNotice: 'Answers use official sources. Don’t share personal information.',
     roadmapChatThinking: 'The guide is writing an answer',
     roadmapChatBusy: 'Busy right now. Please try again in a moment.',
     roadmapChatUnavailable: 'Sorry, the guide cannot answer right now. Please try again later.',
@@ -76,9 +80,11 @@ export const EXTRA_STRINGS: Record<LanguageCode, ExtraStrings> = {
     homeLink: 'Boussole des nouveaux arrivants : choisir votre langue',
     guideName: 'Guide de la Boussole des nouveaux arrivants',
     roadmapChatOpen: "Poser une question sur les droits des travailleurs étrangers temporaires",
-    roadmapChatGreeting: "Posez une question sur le Programme des travailleurs étrangers temporaires du Canada, par exemple sur vos droits au travail ou sur la façon de signaler un abus.",
+    roadmapChatTitle: 'Demandez à l’assistant IA',
+    roadmapChatGreeting: 'Posez-moi une question.',
+    roadmapChatExample: 'Par exemple : « Je viens d’arriver au Canada et j’ai des problèmes avec mon employeur. Où puis-je obtenir de l’aide? »',
     roadmapChatPlaceholder: 'Écrivez votre question',
-    roadmapChatNotice: "Je réponds seulement à partir de trois pages officielles du gouvernement du Canada et je montre les passages exacts utilisés. Ne communiquez pas de renseignements personnels.",
+    roadmapChatNotice: 'Les réponses s’appuient sur des sources officielles. Ne communiquez pas de renseignements personnels.',
     roadmapChatThinking: 'Le guide rédige une réponse',
     roadmapChatBusy: 'Le service est occupé pour le moment. Veuillez réessayer dans un instant.',
     roadmapChatUnavailable: 'Désolé, le guide ne peut pas répondre pour le moment. Veuillez réessayer plus tard.',
@@ -105,9 +111,11 @@ export const EXTRA_STRINGS: Record<LanguageCode, ExtraStrings> = {
     homeLink: 'Newcomer Compass: اختر لغتك',
     guideName: 'دليل Newcomer Compass',
     roadmapChatOpen: "اسأل عن حقوق العمال الأجانب المؤقتين",
-    roadmapChatGreeting: "اطرح سؤالًا عن برنامج العمال الأجانب المؤقتين في كندا، مثل حقوقك في العمل أو كيفية الإبلاغ عن إساءة.",
+    roadmapChatTitle: 'اسأل مساعد الذكاء الاصطناعي',
+    roadmapChatGreeting: 'اطرح عليّ سؤالًا.',
+    roadmapChatExample: 'مثلًا: «وصلت إلى كندا حديثًا وأواجه مشكلات مع صاحب العمل. أين يمكنني الحصول على المساعدة؟»',
     roadmapChatPlaceholder: 'اكتب سؤالك',
-    roadmapChatNotice: "أجيب فقط من ثلاث صفحات رسمية لحكومة كندا وأعرض النص الدقيق الذي استخدمته. لا تشارك معلومات شخصية.",
+    roadmapChatNotice: 'تستند الإجابات إلى مصادر رسمية. لا تشارك معلومات شخصية.',
     roadmapChatThinking: 'يكتب الدليل إجابة',
     roadmapChatBusy: 'الخدمة مشغولة الآن. يُرجى المحاولة مرة أخرى بعد قليل.',
     roadmapChatUnavailable: 'عذرًا، لا يستطيع الدليل الإجابة الآن. يُرجى المحاولة مرة أخرى لاحقًا.',

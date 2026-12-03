@@ -14,7 +14,7 @@ const en = {
   progressNav: 'Your progress',
   situationTitle: 'What do you need help with today?',
   noProgramNeeded:
-    "You don't need to know which program or office you need. Start with what is happening in your life.",
+    'Start with what is happening in your life.',
   notInPrototype: 'Not available in this prototype',
   prototypeScope:
     'In this prototype, you can explore one situation. The others are shown greyed out to give a sense of what Newcomer Compass could cover later.',
@@ -278,7 +278,7 @@ const fr: UiStrings = {
   progressNav: 'Votre progression',
   situationTitle: "Pour quoi avez-vous besoin d'aide aujourd'hui?",
   noProgramNeeded:
-    "Vous n'avez pas besoin de savoir de quel programme ou bureau vous avez besoin. Commencez par ce qui se passe dans votre vie.",
+    'Commencez par ce qui se passe dans votre vie.',
   notInPrototype: 'Non disponible dans ce prototype',
   prototypeScope:
     'Dans ce prototype, vous pouvez explorer une seule situation. Les autres sont grisées pour donner une idée de ce que la Boussole des nouveaux arrivants pourrait couvrir plus tard.',
@@ -554,7 +554,7 @@ const ar: UiStrings = {
     'الخصوصية: لا نحفظ إجاباتك. تبقى في علامة التبويب هذه فقط وتُمحى عند إغلاقها أو اختيار «ابدأ من جديد». لا تُدخل أبدًا اسمك أو رقم التأمين الاجتماعي (SIN) أو رقم UCI أو أرقام المستندات أو الرمز البريدي الكامل.',
   progressNav: 'تقدّمك',
   situationTitle: 'بماذا تحتاج إلى مساعدة اليوم؟',
-  noProgramNeeded: 'لا تحتاج إلى معرفة اسم البرنامج أو المكتب الذي تحتاجه. ابدأ بما يحدث في حياتك.',
+  noProgramNeeded: 'ابدأ بما يحدث في حياتك.',
   notInPrototype: 'غير متاح في هذا النموذج الأولي',
   prototypeScope:
     'في هذا النموذج الأولي يمكنك استكشاف حالة واحدة فقط. تظهر الحالات الأخرى باللون الرمادي لإعطاء فكرة عمّا قد يغطيه Newcomer Compass لاحقًا.',

@@ -60,9 +60,12 @@ function safeResult(result: ChatResult): ChatResult {
         class="fixed inset-y-0 end-0 z-40 flex w-full flex-col overflow-hidden border-s bg-background shadow-2xl animate-[nc-fade-in_200ms_ease-out] sm:w-96"
       >
         <header class="flex items-center justify-between gap-2 bg-[#26374a] px-4 py-3 text-white">
-          <h2 id="roadmap-chat-title" class="flex items-center gap-2 font-semibold">
-            <app-icon name="messages-square" class="size-5" />{{ t().guideName }}
-          </h2>
+          <div>
+            <h2 id="roadmap-chat-title" class="flex items-center gap-2 font-semibold">
+              <app-icon name="messages-square" class="size-5" />{{ t().roadmapChatTitle }}
+            </h2>
+            <p class="mt-0.5 text-xs text-white/85">{{ t().roadmapChatNotice }}</p>
+          </div>
           <button
             type="button"
             class="inline-flex size-9 items-center justify-center rounded-md hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-white"
@@ -76,7 +79,7 @@ function safeResult(result: ChatResult): ChatResult {
         <div #log class="flex-1 space-y-3 overflow-y-auto p-4" role="log" aria-live="polite">
           <app-guide-says>
             <p class="text-sm">{{ t().roadmapChatGreeting }}</p>
-            <p class="mt-1 text-xs text-muted-foreground">{{ t().roadmapChatNotice }}</p>
+            <p class="mt-1 text-sm">{{ t().roadmapChatExample }}</p>
           </app-guide-says>
           @for (x of exchanges(); track $index) {
             <div class="flex justify-end">
