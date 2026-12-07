@@ -1,14 +1,12 @@
 import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { I18n, LANGUAGES } from '../i18n/i18n';
 import { Icon } from '../shared/icon';
 import { GcSignature } from '../shared/gc-signature';
-import { LogoMark } from '../shared/logo';
 import { JourneyStore } from '../state/journey-store';
 
 @Component({
   selector: 'app-site-header',
-  imports: [GcSignature, Icon, LogoMark, RouterLink],
+  imports: [GcSignature, Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <a
@@ -19,20 +17,7 @@ import { JourneyStore } from '../state/journey-store';
     <header class="no-print">
       <div class="bg-[#26374a] text-white">
         <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3">
-          <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
-            <app-gc-signature class="w-64 sm:w-72" [frenchFirst]="i18n.lang() === 'fr'" />
-            <span aria-hidden="true" class="hidden h-9 w-px bg-white/30 md:block"></span>
-            <a
-              routerLink="/"
-              class="group inline-flex items-center gap-3 rounded-md text-white no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-              [attr.aria-label]="t().homeLink"
-            >
-              <span class="flex size-10 items-center justify-center rounded-full bg-white p-1 shadow-sm ring-2 ring-white/30 transition-transform group-hover:scale-105">
-                <app-logo-mark class="size-8" />
-              </span>
-              <span class="text-xl font-bold tracking-tight">{{ t().appName }}</span>
-            </a>
-          </div>
+          <app-gc-signature class="w-64 sm:w-72" [frenchFirst]="i18n.lang() === 'fr'" />
           <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
             @if (showLanguages()) {
               <div role="group" [attr.aria-label]="t().languageLabel" class="flex items-center gap-1">

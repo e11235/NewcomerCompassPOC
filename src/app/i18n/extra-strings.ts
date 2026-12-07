@@ -11,7 +11,6 @@ export interface ExtraStrings {
   prototypeNotice: string;
   prototypeNoticeLabel: string;
   close: string;
-  homeLink: string;
   guideName: string;
   roadmapChatOpen: string;
   roadmapChatTitle: string;
@@ -45,7 +44,6 @@ export const EXTRA_STRINGS: Record<LanguageCode, ExtraStrings> = {
       'This proof of concept demonstrates a possible service experience. It does not provide official eligibility decisions.',
     prototypeNoticeLabel: 'Proof of concept notice',
     close: 'Close',
-    homeLink: 'Newcomer Compass: choose your language',
     guideName: 'Newcomer Compass guide',
     roadmapChatOpen: "Ask about temporary foreign workers' rights",
     roadmapChatTitle: 'Ask the AI assistant',
@@ -77,7 +75,6 @@ export const EXTRA_STRINGS: Record<LanguageCode, ExtraStrings> = {
       "Cette preuve de concept présente une expérience de service possible. Elle ne fournit pas de décisions officielles sur l'admissibilité.",
     prototypeNoticeLabel: 'Avis de preuve de concept',
     close: 'Fermer',
-    homeLink: 'Boussole des nouveaux arrivants : choisir votre langue',
     guideName: 'Guide de la Boussole des nouveaux arrivants',
     roadmapChatOpen: "Poser une question sur les droits des travailleurs étrangers temporaires",
     roadmapChatTitle: 'Demandez à l’assistant IA',
@@ -108,7 +105,6 @@ export const EXTRA_STRINGS: Record<LanguageCode, ExtraStrings> = {
     prototypeNotice: 'يعرض هذا النموذج الأولي تجربة خدمة ممكنة. ولا يقدّم قرارات رسمية بشأن الأهلية.',
     prototypeNoticeLabel: 'إشعار النموذج الأولي',
     close: 'إغلاق',
-    homeLink: 'Newcomer Compass: اختر لغتك',
     guideName: 'دليل Newcomer Compass',
     roadmapChatOpen: "اسأل عن حقوق العمال الأجانب المؤقتين",
     roadmapChatTitle: 'اسأل مساعد الذكاء الاصطناعي',

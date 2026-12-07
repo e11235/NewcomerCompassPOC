@@ -23,7 +23,7 @@ const en = {
   back: 'Back',
   continue: 'Continue',
   whyAsk: 'Why we ask this',
-  modeTitle: 'How would you like us to guide you?',
+  modeTitle: "Let’s get started",
   modeOption: (n: number) => `Option ${n}`,
   modeFormTitle: 'Answer step by step',
   modeFormBody: 'Answer a few simple questions using the guided form.',
@@ -118,7 +118,7 @@ const en = {
   wantHelpCta: 'See who can help',
   talkPerson: 'Talk to someone',
   screens: { situation: 'Your situation', questions: 'Questions', roadmap: 'Your roadmap' },
-  modeCount: (n: number) => `About ${n} short questions. We only ask what matters for your situation.`,
+  modeCount: (n: number) => `Answer about ${n} short questions. We’ll use your answers to find the right support for you.`,
   chatPrivacy:
     "I'll ask a few questions to help identify relevant supports and next steps. Please do not enter your name, SIN, UCI, document numbers or other identifying information. You will not need them to use this prototype.",
   chatForeignTax:
@@ -287,7 +287,7 @@ const fr: UiStrings = {
   back: 'Retour',
   continue: 'Continuer',
   whyAsk: 'Pourquoi nous posons cette question',
-  modeTitle: 'Comment voulez-vous que nous vous guidions?',
+  modeTitle: 'Commençons',
   modeOption: (n) => `Option ${n}`,
   modeFormTitle: 'Répondre étape par étape',
   modeFormBody: "Répondez à quelques questions simples à l'aide du formulaire guidé.",
@@ -391,7 +391,7 @@ const fr: UiStrings = {
   wantHelpCta: 'Voir qui peut aider',
   talkPerson: "Parler à quelqu'un",
   screens: { situation: 'Votre situation', questions: 'Questions', roadmap: 'Votre feuille de route' },
-  modeCount: (n) => `Environ ${n} courtes questions. Nous ne posons que celles qui comptent pour votre situation.`,
+  modeCount: (n) => `Répondez à environ ${n} courtes questions. Nous utiliserons vos réponses pour trouver le soutien qui vous convient.`,
   chatPrivacy:
     "Je vais vous poser quelques questions pour repérer les soutiens et les prochaines étapes qui vous concernent. N'entrez pas votre nom, votre NAS, votre IUC, des numéros de documents ni d'autres renseignements permettant de vous identifier. Vous n'en aurez pas besoin pour utiliser ce prototype.",
   chatForeignTax:
@@ -563,7 +563,7 @@ const ar: UiStrings = {
   back: 'رجوع',
   continue: 'متابعة',
   whyAsk: 'لماذا نسأل هذا',
-  modeTitle: 'كيف تفضّل أن نرشدك؟',
+  modeTitle: 'لنبدأ',
   modeOption: (n) => `الخيار ${n}`,
   modeFormTitle: 'أجب خطوة بخطوة',
   modeFormBody: 'أجب عن بعض الأسئلة البسيطة باستخدام النموذج الموجَّه.',
@@ -656,7 +656,7 @@ const ar: UiStrings = {
   wantHelpCta: 'اعرف من يمكنه المساعدة',
   talkPerson: 'تحدّث مع شخص',
   screens: { situation: 'وضعك', questions: 'الأسئلة', roadmap: 'خريطة طريقك' },
-  modeCount: (n) => `نحو ${n} أسئلة قصيرة. لا نسأل إلا عمّا يهم وضعك.`,
+  modeCount: (n) => `أجب عن نحو ${n} أسئلة قصيرة. سنستخدم إجاباتك لإيجاد الدعم المناسب لك.`,
   chatPrivacy:
     'سأطرح عليك بعض الأسئلة لتحديد أشكال الدعم والخطوات التالية المناسبة لك. يُرجى عدم إدخال اسمك أو رقم SIN أو رقم UCI أو أرقام الوثائق أو أي معلومات تعريفية أخرى. لن تحتاج إليها لاستخدام هذا النموذج الأولي.',
   chatForeignTax:
