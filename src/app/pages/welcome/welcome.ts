@@ -37,11 +37,11 @@ const GREETINGS: Greeting[] = [
   { text: 'Hello', lang: 'en', x: 0, beside: 'left', y: 49, size: 3.8, rotate: -4, color: NAVY, choose: 'en' },
   { text: 'Bonjour', lang: 'fr', x: 0, beside: 'right', y: 49, size: 3.6, rotate: 3, color: PLUM, choose: 'fr' },
   { text: 'مرحبا', lang: 'ar', x: 50, y: 82, size: 3.6, rotate: -2, color: TEAL, choose: 'ar' },
-  { text: '你好', lang: 'zh', x: 14, y: 14, size: 2.6, rotate: -4, color: ORANGE },
-  { text: 'Hola', lang: 'es', x: 32, y: 19, size: 2.5, rotate: -8, color: TEAL },
-  { text: 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ', lang: 'pa', x: 50, y: 9, size: 1.9, rotate: -2, color: GREEN },
-  { text: 'Cześć', lang: 'pl', x: 68, y: 19, size: 1.9, rotate: -3, color: TEAL },
-  { text: 'Hallo', lang: 'de', x: 86, y: 14, size: 2.4, rotate: -4, color: ORANGE },
+  { text: '你好', lang: 'zh', x: 9, y: 7, size: 2.6, rotate: -4, color: ORANGE },
+  { text: 'Hola', lang: 'es', x: 15, y: 22, size: 2.5, rotate: -8, color: TEAL },
+  { text: 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ', lang: 'pa', x: 50, y: 29, size: 1.9, rotate: -2, color: GREEN },
+  { text: 'Cześć', lang: 'pl', x: 85, y: 22, size: 1.9, rotate: -3, color: TEAL },
+  { text: 'Hallo', lang: 'de', x: 91, y: 7, size: 2.4, rotate: -4, color: ORANGE },
   { text: 'नमस्ते', lang: 'hi', x: 8, y: 38, size: 2.2, rotate: 3, color: GREEN },
   { text: 'નમસ્તે', lang: 'gu', x: 9, y: 62, size: 2.0, rotate: -5, color: PLUM },
   { text: '안녕하세요', lang: 'ko', x: 27, y: 70, size: 1.7, rotate: -3, color: BLUE },
@@ -68,7 +68,9 @@ const PROMPTS: readonly { lang: LanguageCode; text: string }[] = [
   { lang: 'fr', text: 'Choisissez une langue pour continuer' },
   { lang: 'ar', text: 'اختر لغة للمتابعة' },
 ];
-const PROMPT_INTERVAL_MS = 2000;
+/** How long each language stays fully shown, and how long each fade out or in takes. */
+const PROMPT_HOLD_MS = 3000;
+const PROMPT_FADE_MS = 700;
 
 /** The first site language in the browser's preferred list, or English. */
 function browserLanguage(): LanguageCode {
@@ -82,7 +84,7 @@ function browserLanguage(): LanguageCode {
 
 /**
  * First page: choose a language. A heading cycling through English, French and
- * Arabic sits above a ring of greetings; clicking the English, French or Arabic
+ * Arabic sits at the top of a ring of greetings; clicking the English, French or Arabic
  * greeting picks that language.
  */
 @Component({
@@ -91,6 +93,19 @@ function browserLanguage(): LanguageCode {
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'flex flex-1 flex-col' },
   template: `
+    <!-- The cycling heading: fades out, swaps language, fades back in. -->
+    <ng-template #promptText>
+      <span
+        [attr.lang]="prompt().lang"
+        [attr.dir]="prompt().lang === 'ar' ? 'rtl' : null"
+        class="transition-opacity ease-in-out motion-reduce:transition-none"
+        [style.transition-duration.ms]="promptFadeMs"
+        [class.opacity-0]="!promptShown()"
+      >
+        {{ prompt().text }}
+      </span>
+    </ng-template>
+
     <ng-template #greeting let-g let-scale="scale">
       @if (g.choose) {
         <button
@@ -132,20 +147,12 @@ function browserLanguage(): LanguageCode {
           <span [attr.lang]="p.lang">{{ p.text }}. </span>
         }
       </h1>
+      <!-- Small screens: the heading sits above the greetings. -->
       <p
         aria-hidden="true"
-        class="flex min-h-[3.5em] items-center justify-center px-4 pt-8 text-center text-2xl font-extrabold text-[#062748] sm:text-3xl lg:pt-10"
+        class="flex min-h-[3.5em] items-center justify-center px-4 pt-8 text-center text-2xl font-extrabold text-[#062748] sm:text-3xl lg:hidden"
       >
-        <!-- Tracked by language so the span is recreated, and fades in, on each change. -->
-        @for (p of [prompt()]; track p.lang) {
-          <span
-            [attr.lang]="p.lang"
-            [attr.dir]="p.lang === 'ar' ? 'rtl' : null"
-            class="animate-[nc-fade-in_400ms_ease-out_both]"
-          >
-            {{ p.text }}
-          </span>
-        }
+        <ng-container *ngTemplateOutlet="promptText" />
       </p>
 
       <!-- Small screens: greetings wrap in two bands. -->
@@ -167,9 +174,10 @@ function browserLanguage(): LanguageCode {
       </div>
 
       <!--
-        Wide screens: a tight ring of greetings. The stage takes whatever height the
-        screen has left (up to 42rem) so the page never scrolls; --u is 1rem at full
-        height and shrinks with it, scaling the greetings and the gaps between them together.
+        Wide screens: a ring of greetings with an empty middle, and the heading in the
+        top of the ring with greetings either side of it. The stage takes whatever height
+        the screen has left (up to 42rem) so the page never scrolls; --u is 1rem at full
+        height and shrinks with it, scaling the heading, the greetings and the gaps together.
       -->
       <div class="relative hidden min-h-[27rem] flex-1 lg:block">
         <!-- Absolute, so its height is settled before cqh is measured (a flex-grown size container reads as 0). -->
@@ -177,6 +185,12 @@ function browserLanguage(): LanguageCode {
           class="absolute inset-x-0 inset-y-6 mx-auto my-auto max-h-[42rem] w-full max-w-6xl [container-type:size] [--u:min(1rem,calc(100cqh/42))]"
           (mouseleave)="resetHighlight()"
         >
+          <p
+            aria-hidden="true"
+            class="absolute top-[11%] left-1/2 w-max -translate-x-1/2 -translate-y-1/2 text-center font-extrabold text-[#062748] [font-size:calc(1.75*var(--u))]"
+          >
+            <ng-container *ngTemplateOutlet="promptText" />
+          </p>
           <ul>
             @for (g of greetings; track g.text; let i = $index) {
               <li
@@ -211,6 +225,8 @@ export class Welcome {
   protected readonly active = signal<Greeting>(this.defaultGreeting);
   protected readonly prompts = PROMPTS;
   protected readonly prompt = signal(PROMPTS[0]);
+  protected readonly promptShown = signal(true);
+  protected readonly promptFadeMs = PROMPT_FADE_MS;
   protected readonly continueIn: Record<LanguageCode, string> = {
     en: EXTRA_STRINGS.en.continueIn,
     fr: EXTRA_STRINGS.fr.continueIn,
@@ -218,22 +234,31 @@ export class Welcome {
   };
 
   constructor() {
+    // Hold, fade out, swap to the next language while hidden, fade in, repeat.
     let i = 0;
-    const timer = setInterval(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    const fadeOut = () => {
+      this.promptShown.set(false);
+      timer = setTimeout(fadeIn, PROMPT_FADE_MS);
+    };
+    const fadeIn = () => {
       i = (i + 1) % PROMPTS.length;
       this.prompt.set(PROMPTS[i]);
-    }, PROMPT_INTERVAL_MS);
-    inject(DestroyRef).onDestroy(() => clearInterval(timer));
+      this.promptShown.set(true);
+      timer = setTimeout(fadeOut, PROMPT_FADE_MS + PROMPT_HOLD_MS);
+    };
+    timer = setTimeout(fadeOut, PROMPT_HOLD_MS);
+    inject(DestroyRef).onDestroy(() => clearTimeout(timer));
   }
 
   protected classFor(g: Greeting): string {
     return g === this.active() ? `${WORD} ${ACTIVE}` : WORD;
   }
 
-  /** Greetings beside the centre keep a 1.5u gap from it. */
+  /** Greetings beside the centre keep a 9.5u gap from it, leaving the middle empty. */
   protected leftFor(g: Greeting): string {
-    if (g.beside === 'left') return 'calc(50% - 1.5 * var(--u))';
-    if (g.beside === 'right') return 'calc(50% + 1.5 * var(--u))';
+    if (g.beside === 'left') return 'calc(50% - 9.5 * var(--u))';
+    if (g.beside === 'right') return 'calc(50% + 9.5 * var(--u))';
     return `${g.x}%`;
   }
 
