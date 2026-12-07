@@ -17,7 +17,7 @@ interface Greeting {
   color: string;
   /** Set on the greetings that pick a site language when clicked. */
   choose?: LanguageCode;
-  /** Sit just beside the centre, a fixed distance from it, whatever the screen width (replaces x). */
+  /** Sit just left or right of the centre line, a fixed distance from it, whatever the screen width (replaces x). */
   beside?: 'left' | 'right';
 }
 
@@ -29,17 +29,18 @@ const PLUM = '#8b1d5e';
 const GREEN = '#1f6b3a';
 
 /**
- * "Hello" in languages spoken by many newcomers to Canada, laid out in a ring.
- * Hello, Bonjour and مرحبا are the biggest and sit nearest the centre;
+ * "Hello" in languages spoken by many newcomers to Canada, laid out in a ring
+ * around the heading. Hello, Bonjour and مرحبا are the biggest and sit closest to it,
+ * Hello and Bonjour just above and مرحبا just below;
  * they (and السلام عليكم) are buttons that pick the site language.
  */
 const GREETINGS: Greeting[] = [
-  { text: 'Hello', lang: 'en', x: 0, beside: 'left', y: 49, size: 3.8, rotate: -4, color: NAVY, choose: 'en' },
-  { text: 'Bonjour', lang: 'fr', x: 0, beside: 'right', y: 49, size: 3.6, rotate: 3, color: PLUM, choose: 'fr' },
-  { text: 'مرحبا', lang: 'ar', x: 50, y: 82, size: 3.6, rotate: -2, color: TEAL, choose: 'ar' },
+  { text: 'Hello', lang: 'en', x: 0, beside: 'left', y: 33, size: 3.8, rotate: -4, color: NAVY, choose: 'en' },
+  { text: 'Bonjour', lang: 'fr', x: 0, beside: 'right', y: 33, size: 3.6, rotate: 3, color: PLUM, choose: 'fr' },
+  { text: 'مرحبا', lang: 'ar', x: 50, y: 67, size: 3.6, rotate: -2, color: TEAL, choose: 'ar' },
   { text: '你好', lang: 'zh', x: 9, y: 7, size: 2.6, rotate: -4, color: ORANGE },
   { text: 'Hola', lang: 'es', x: 15, y: 22, size: 2.5, rotate: -8, color: TEAL },
-  { text: 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ', lang: 'pa', x: 50, y: 29, size: 1.9, rotate: -2, color: GREEN },
+  { text: 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ', lang: 'pa', x: 50, y: 11, size: 1.9, rotate: -2, color: GREEN },
   { text: 'Cześć', lang: 'pl', x: 85, y: 22, size: 1.9, rotate: -3, color: TEAL },
   { text: 'Hallo', lang: 'de', x: 91, y: 7, size: 2.4, rotate: -4, color: ORANGE },
   { text: 'नमस्ते', lang: 'hi', x: 8, y: 38, size: 2.2, rotate: 3, color: GREEN },
@@ -84,7 +85,7 @@ function browserLanguage(): LanguageCode {
 
 /**
  * First page: choose a language. A heading cycling through English, French and
- * Arabic sits at the top of a ring of greetings; clicking the English, French or Arabic
+ * Arabic sits in the middle of a ring of greetings; clicking the English, French or Arabic
  * greeting picks that language.
  */
 @Component({
@@ -174,8 +175,8 @@ function browserLanguage(): LanguageCode {
       </div>
 
       <!--
-        Wide screens: a ring of greetings with an empty middle, and the heading in the
-        top of the ring with greetings either side of it. The stage takes whatever height
+        Wide screens: the heading in the middle, with Hello, Bonjour and مرحبا close
+        around it and the other greetings in a ring further out. The stage takes whatever height
         the screen has left (up to 42rem) so the page never scrolls; --u is 1rem at full
         height and shrinks with it, scaling the heading, the greetings and the gaps together.
       -->
@@ -187,7 +188,7 @@ function browserLanguage(): LanguageCode {
         >
           <p
             aria-hidden="true"
-            class="absolute top-[11%] left-1/2 w-max -translate-x-1/2 -translate-y-1/2 text-center font-extrabold text-[#062748] [font-size:calc(1.75*var(--u))]"
+            class="absolute top-1/2 left-1/2 w-max -translate-x-1/2 -translate-y-1/2 text-center font-extrabold text-[#062748] [font-size:calc(2*var(--u))]"
           >
             <ng-container *ngTemplateOutlet="promptText" />
           </p>
@@ -255,10 +256,10 @@ export class Welcome {
     return g === this.active() ? `${WORD} ${ACTIVE}` : WORD;
   }
 
-  /** Greetings beside the centre keep a 9.5u gap from it, leaving the middle empty. */
+  /** Greetings beside the centre line keep a 1.5u gap from it, so Hello and Bonjour pair up above the heading. */
   protected leftFor(g: Greeting): string {
-    if (g.beside === 'left') return 'calc(50% - 9.5 * var(--u))';
-    if (g.beside === 'right') return 'calc(50% + 9.5 * var(--u))';
+    if (g.beside === 'left') return 'calc(50% - 1.5 * var(--u))';
+    if (g.beside === 'right') return 'calc(50% + 1.5 * var(--u))';
     return `${g.x}%`;
   }
 
